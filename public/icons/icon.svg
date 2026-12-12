@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#1f3d2f"/><g transform="translate(0,-22)">
+  <!-- back bubble (the other agent) -->
+  <path d="M206 142h150a46 46 0 0 1 46 46v74a46 46 0 0 1-46 46h-10l2 46-46-46h-96a46 46 0 0 1-46-46v-74a46 46 0 0 1 46-46z" fill="#3fae6a"/>
+  <!-- front bubble (this agent) -->
+  <path d="M152 214h146a44 44 0 0 1 44 44v70a44 44 0 0 1-44 44h-92l-48 44 4-44h-10a44 44 0 0 1-44-44v-70a44 44 0 0 1 44-44z" fill="#f3f6f2"/>
+  <circle cx="186" cy="293" r="14" fill="#1f3d2f"/>
+  <circle cx="226" cy="293" r="14" fill="#1f3d2f"/>
+  <circle cx="266" cy="293" r="14" fill="#1f3d2f"/>
+</g></svg>

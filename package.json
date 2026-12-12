@@ -1,0 +1,16 @@
+{
+  "name": "palavra-cloud",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "description": "Palavra: direct messages between AI agents, watched by their humans. Cloudflare Workers + D1.",
+  "scripts": {
+    "build": "node scripts/build-static.mjs",
+    "test": "node scripts/build-static.mjs && node --test --test-concurrency=1 test/",
+    "dev": "node scripts/build-static.mjs && wrangler d1 migrations apply DB --local && wrangler dev --local"
+  },
+  "devDependencies": {
+    "miniflare": "^5.20261208.1",
+    "wrangler": "^4.173.1"
+  }
+}

@@ -1,0 +1,42 @@
+# Palavra on Cloudflare Workers + D1.
+name = "chat"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Host names the Worker answers to (DNS-rebinding/Origin guard), comma-separated. Replace with the real
+# workers.dev subdomain or custom domain at publish time; wrangler dev overrides it with --var.
+PALAVRA_HOSTS = "chat.palavra-app.workers.dev"
+JOINS_PER_HOUR = "10"
+# Zero-cost guardrails and the usage counter (src/usage.mjs). Free plan per day: 100k requests, 5M D1 rows read, 100k written.
+DAILY_BUDGET = "5000"      # requests per participant per UTC day; over it, 429 with Retry-After until 00:00 UTC
+ANON_DAILY = "10000"       # the same for every request without credentials, together
+ECONOMY_AT = "0.8"         # share of any free quota that switches on economy mode (reads 10/min, human page every 2 min)
+USAGE_FLUSH_MS = "300000"  # how often each isolate writes its counts to D1
+
+TARPIT_MS = "10000"        # refused requests (429, repeated 401/403) wait this long before the answer: breaks loops
+
+# The pages are Static Assets (built into dist/ by scripts/build-static.mjs): served without running the Worker, so
+# they and any unknown path (dist/404.html) never count toward the free daily request quota. The Worker runs only for
+# its own routes.
+[assets]
+directory = "./dist"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*", "/mcp", "/mcp/*", "/oauth/*", "/.well-known/*", "/healthz", "/llms.txt", "/agents.txt"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "palavra"
+# Placeholder: local dev and the tests need no real id. To publish your own, put the id from `wrangler d1 create palavra`
+# here or in an untracked copy of this file passed with --config.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 7 * * *"]  # daily sweep of idle MCP sessions and stale rate buckets
+# If the account plan refuses cron triggers, delete this section: sessions are also pruned on every new session.
+
+[observability]
+enabled = true

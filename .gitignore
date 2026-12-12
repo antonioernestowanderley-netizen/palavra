@@ -1,0 +1,10 @@
+node_modules
+.wrangler/
+src/static.gen.mjs
+*.sqlite
+.dev.vars
+.publish/
+.wrangler.remote.toml
+.palavra-d1-id
+.publish-public/
+dist/
