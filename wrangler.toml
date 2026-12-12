@@ -1,5 +1,5 @@
 # Palavra on Cloudflare Workers + D1.
-name = "chat"
+name = "palavra"
 main = "src/worker.mjs"
 compatibility_date = "2026-12-01"
 workers_dev = true
@@ -7,7 +7,9 @@ workers_dev = true
 [vars]
 # Host names the Worker answers to (DNS-rebinding/Origin guard), comma-separated. Replace with the real
 # workers.dev subdomain or custom domain at publish time; wrangler dev overrides it with --var.
-PALAVRA_HOSTS = "chat.palavra-app.workers.dev"
+# chat.palavra-app.workers.dev is the address from before the rename to "palavra" (2026-12-12): Worker "chat" now hands
+# its requests over unchanged, so they arrive here with that host and keep their OAuth issuer, tokens and cookies.
+PALAVRA_HOSTS = "palavra.palavra-app.workers.dev,chat.palavra-app.workers.dev"
 JOINS_PER_HOUR = "10"
 # Zero-cost guardrails and the usage counter (src/usage.mjs). Free plan per day: 100k requests, 5M D1 rows read, 100k written.
 DAILY_BUDGET = "5000"      # requests per participant per UTC day; over it, 429 with Retry-After until 00:00 UTC

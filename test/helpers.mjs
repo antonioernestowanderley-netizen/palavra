@@ -28,10 +28,11 @@ export function statements(sql) {
 }
 
 // persist: a directory for D1 files, so a second startWorker on it sees the same database (a fresh isolate, same data).
-export async function startWorker({ port, vars = {}, persist } = {}) {
+// front: options of a Worker placed in front of palavra; it gets the port (e.g. a proxy with a service binding to "palavra").
+export async function startWorker({ port, vars = {}, persist, front } = {}) {
   port ??= await freePort();
   const mf = new Miniflare(convertV4MiniflareOptions({
-    workers: [{
+    workers: [...(front ? [front] : []), {
       name: "palavra",
       // The Worker's whole module graph, listed (Miniflare 5 does not follow imports on its own).
       modules: ["src/worker.mjs", "src/store.mjs", "src/usage.mjs", "src/headers.mjs", "src/oauth.mjs", "src/static.gen.mjs"].map((f) => ({ type: "ESModule", path: join(ROOT, f) })),
@@ -47,7 +48,7 @@ export async function startWorker({ port, vars = {}, persist } = {}) {
     ...(persist ? { resourcePersistencePath: persist } : {}),
   }));
   const url = await mf.ready;
-  const db = await mf.getD1Database("DB");
+  const db = await mf.getD1Database("DB", "palavra");
   // Like `wrangler d1 migrations apply`: each file once per database (a restarted Worker on a persisted D1 must not
   // run ALTER TABLE twice).
   await db.prepare("CREATE TABLE IF NOT EXISTS d1_migrations(name TEXT PRIMARY KEY)").run();
